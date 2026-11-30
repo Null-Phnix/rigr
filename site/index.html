@@ -38,21 +38,24 @@
 <body>
 <div class="container">
   <h1>Your AI agent is getting worse. Prove it isn't.</h1>
-  <p class="subtitle">Open-source agent evaluation framework. Define expectations. Catch regressions before customers do. Enterprise-ready for regulated teams.</p>
+  <p class="subtitle">Open-source regression tests for AI agents. Write test cases. Run them on each change. See which fields fail.</p>
   <a href="https://github.com/Null-Phnix/rigr" class="cta">GitHub</a>
-  <a href="mailto:Contact@phnix.dev" class="cta-secondary">Enterprise →</a>
 
   <pre><code>$ pip install rigr
 $ rigr init
-$ rigr test --agent my_agent.py
+$ rigr test --agent my_agent.run --format markdown
+Running 2 test cases...
+# Rigr Eval Report
 
-═══ Rigr Eval Report ═══
-  5/5 cases | 23/24 fields | 95.8% 
-  Baseline comparison: 0 new errors, 0 resolved
-  ✓ PASS</code></pre>
+**Run:** `853b3f30883a` | **Date:** 2026-11-29T23:50:08
+
+| Metric | Value |
+|---|---|
+| Cases | 2/2 |
+| Fields | 4/4 (100.0%) |</code></pre>
 
   <div class="stats">
-    <div class="stat"><div class="stat-number">&lt;1s</div><div class="stat-label">Per test run</div></div>
+    <div class="stat"><div class="stat-number">JSON</div><div class="stat-label">Test cases you can review</div></div>
     <div class="stat"><div class="stat-number">0</div><div class="stat-label">Code changes in your agent</div></div>
     <div class="stat"><div class="stat-number">100%</div><div class="stat-label">Open source (MIT)</div></div>
   </div>
@@ -69,7 +72,7 @@ $ rigr test --agent my_agent.py
       <div class="card">
         <div class="icon">1</div>
         <h3>Define expectations</h3>
-        <p>JSON schema for what your agent must output. Field-level constraints. No ambiguous "looks good to me."</p>
+        <p>The output your agent must give for each input, field by field. A field passes on an exact match. No ambiguous "looks good to me."</p>
       </div>
       <div class="card">
         <div class="icon">2</div>
@@ -78,34 +81,22 @@ $ rigr test --agent my_agent.py
       </div>
       <div class="card">
         <div class="icon">3</div>
-        <h3>Freeze baselines</h3>
-        <p>Lock known-good results. Every future run compares against them. Regressions are caught, not discovered.</p>
+        <h3>Run them</h3>
+        <p><code>rigr test</code> calls your agent on each case. It exits with 1 when a field fails, so CI can block the change.</p>
       </div>
       <div class="card">
         <div class="icon">4</div>
-        <h3>Generate audit reports</h3>
-        <p>Per-field accuracy, changelog of what broke and what was fixed. Compliance-ready evidence for your team.</p>
+        <h3>Read the report</h3>
+        <p>Per-field accuracy and the result of each case, as JSON or Markdown.</p>
       </div>
     </div>
   </div>
 
   <div class="section">
-    <h2>Not another LLM eval tool</h2>
-    <table class="comparison">
-      <tr><th>Capability</th><th>DeepEval</th><th>Evidently</th><th>Rigr</th></tr>
-      <tr><td>LLM output quality</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="cross">✗</span></td></tr>
-      <tr><td>Agent task verification</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span></td></tr>
-      <tr><td>Frozen baseline comparison</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span></td></tr>
-      <tr><td>Per-field regression detection</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span></td></tr>
-      <tr><td>Audit-ready compliance reports</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span></td></tr>
-      <tr><td>Zero agent code changes</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
-    </table>
-  </div>
-
-  <div class="section">
-    <h2>Enterprise</h2>
-    <p>For teams deploying agents in regulated environments. SSO, audit logs, SOC 2, on-prem deployment, priority support. Your compliance team will thank you.</p>
-    <a href="mailto:Contact@phnix.dev" class="cta">Book a call</a>
+    <h2>Not built yet</h2>
+    <p>Frozen baselines. <code>rigr freeze</code> and <code>rigr compare</code> do not save or compare anything yet.</p>
+    <p>Graded scoring. A field passes on an exact match and on nothing else.</p>
+    <p>The work list is in the <a href="https://github.com/Null-Phnix/rigr#not-built-yet" style="color:#6366f1">README</a>.</p>
   </div>
 </div>
 <footer>Rigr — MIT. Built for teams that ship agents to production.</footer>
