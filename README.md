@@ -2,35 +2,42 @@
 
 **Agent evaluation for teams that can't afford to be wrong.**
 
-Open-source core. Enterprise platform. Prove your AI agents are safe, consistent, and not quietly degrading — before your customers or your compliance team find out.
+Rigr runs your AI agent on saved test cases and checks each field of the output against the answer you expect. Open source, MIT.
 
 ```bash
 pip install rigr
-rigr init && rigr test
+rigr init
+rigr test --agent my_agent.run
 ```
 
 ## Who this is for
 
-You have AI agents in production. Every model update, prompt change, or retrieval tweak risks breaking them. Your compliance team wants evidence they're safe. Your CTO wants to know if v2 is actually better than v1. You need more than "looks good to me."
+You have an AI agent. Every model update, prompt change, or retrieval tweak can break it. You need more than "looks good to me."
 
-## What it does
+## What works today
 
-1. **Define expectations** — Structured schema for what your agent must output
-2. **Write test cases** — Inputs with expected outputs. Version-controlled, reviewable
-3. **Freeze baselines** — Lock known-good results. Every run compares against them
-4. **Catch regressions** — New errors flagged before deployment. Resolved errors tracked
-5. **Generate audit reports** — Per-field accuracy, changelog, compliance-ready evidence
+1. **Test cases in JSON.** Each case is an input and the output you expect. You keep them in your repository and review them like code.
+2. **Run them.** `rigr test` calls your agent function on each case and compares each field. A field passes when it is exactly equal. A field you did not expect counts as a fail.
+3. **Reports.** `--format json` and `--format markdown` give per-field accuracy and the result of each case.
+4. **Exit code.** `rigr test` exits with 1 when a field fails, so CI can block a change.
 
-## Enterprise
+## Not built yet
 
-For teams deploying agents in regulated environments. SSO, audit logs, SOC 2, on-prem deployment, priority support. [Book a call](mailto:Contact@phnix.dev).
+- `rigr freeze` and `rigr compare` print a hint and write nothing. The baseline code is in `rigr/freeze.py`, but no command saves a baseline.
+- Scoring is exact match only.
+- The terminal report prints its table as a raw object. Use `--format markdown` for now.
+- `rigr init` writes `rigr.yaml`, but no command reads it yet. The file holds JSON.
 
 ## Quickstart
 
 ```bash
 pip install rigr
-rigr init                     # Creates rigr.yaml + test_cases/
-rigr test --agent my_agent   # Runs tests against your agent
-rigr freeze                   # Locks current results as baseline
-rigr compare                  # Shows regressions vs baseline
+rigr init                         # Creates rigr.yaml and test_cases/example.json
+rigr test --agent my_agent.run    # Calls run() in my_agent.py on each case
 ```
+
+Your agent is one Python function. It takes a dict and returns a dict.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

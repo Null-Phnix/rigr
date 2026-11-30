@@ -27,6 +27,8 @@
 
   <p>I have been building AI agents for a while now. Not the kind that answer trivia questions. The kind that actually do work. Trade crypto. Scrape documentation. Extract structured data from ancient texts.</p>
 
+  <p><em>Note, 30 November 2026: the baseline commands, rigr freeze and rigr compare, are not finished yet. The README lists what works today.</em></p>
+
   <p>Here is the thing nobody tells you about agents. They break. Silently. You change the prompt by three words. You swap the model. You tweak the retrieval pipeline. And suddenly your agent that was nailing refund calculations last week is now confidently wrong about everything. And you have no way to know until a customer tells you.</p>
 
   <p>Most teams handle this by looking at outputs and going "yeah that looks right." That is not testing. That is vibes.</p>
@@ -53,7 +55,7 @@
 
   <pre><code>pip install rigr
 rigr init
-rigr test --agent my_agent.py</code></pre>
+rigr test --agent my_agent.run</code></pre>
 
   <h2>Why I am open sourcing it</h2>
 
@@ -63,11 +65,11 @@ rigr test --agent my_agent.py</code></pre>
 
   <p>DeepEval and Evidently are solid tools but they evaluate LLM outputs. They tell you if the chatbot sounds natural. They do not tell you if your support agent still calculates refunds correctly after a model swap. That is a different problem.</p>
 
-  <p>So here is Rigr. Apache 2.0. Use it. Break it. Tell me what sucks. If you are deploying agents in production and your compliance team is asking how you know they are safe, this is for you.</p>
+  <p>So here is Rigr. MIT. Use it. Break it. Tell me what sucks. If you are deploying agents in production and your compliance team is asking how you know they are safe, this is for you.</p>
 
   <hr>
 
-  <p><a href="https://github.com/Null-Phnix/rigr">GitHub</a> &middot; <a href="mailto:Contact@phnix.dev">Enterprise</a></p>
+  <p><a href="https://github.com/Null-Phnix/rigr">GitHub</a></p>
 </div>
 <footer>
   <a href="/rigr/">← Back to Rigr</a>
