@@ -40,7 +40,7 @@ Nobody is building the thing that helps you know if your agent actually works.
 
 DeepEval and Evidently are solid tools but they evaluate LLM outputs. They tell you if the chatbot sounds natural. They do not tell you if your support agent still calculates refunds correctly after a model swap. That is a different problem.
 
-So here is Rigr. Apache 2.0. Use it. Break it. Tell me what sucks. If you are deploying agents in production and your compliance team is asking how you know they are safe, this is for you.
+So here is Rigr. MIT. Use it. Break it. Tell me what sucks. If you are deploying agents in production and your compliance team is asking how you know they are safe, this is for you.
 
 [GitHub](https://github.com/Null-Phnix/rigr)
 
