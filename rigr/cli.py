@@ -58,7 +58,7 @@ def init(test_dir: str):
         }, indent=2))
         click.echo(f"Created {test_dir}/example.json with 2 sample test cases")
 
-    click.echo("\nNext: rigr test --agent my_agent.py")
+    click.echo("\nNext: rigr test --agent my_agent.run")
 
 
 @main.command()
