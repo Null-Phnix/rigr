@@ -1,0 +1,24 @@
+{
+  "test_cases": [
+    {
+      "id": "double_charge",
+      "input": {"subject": "Charged twice", "body": "I was charged twice this month."},
+      "expected": {"queue": "billing", "priority": "normal"}
+    },
+    {
+      "id": "site_down",
+      "input": {"subject": "Site is down", "body": "Every page returns a 500 error. Urgent."},
+      "expected": {"queue": "engineering", "priority": "high"}
+    },
+    {
+      "id": "password_reset",
+      "input": {"subject": "Can't log in", "body": "How do I reset my password?"},
+      "expected": {"queue": "support", "priority": "normal"}
+    },
+    {
+      "id": "refund_after_crash",
+      "input": {"subject": "App crashed, want a refund", "body": "The app crashed during checkout."},
+      "expected": {"queue": "engineering", "priority": "normal"}
+    }
+  ]
+}
