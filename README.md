@@ -28,6 +28,45 @@ You have an AI agent. Every model update, prompt change, or retrieval tweak can 
 - The terminal report prints its table as a raw object. Use `--format markdown` for now.
 - `rigr init` writes `rigr.yaml`, but no command reads it yet. The file holds JSON.
 
+## Example: a support-ticket triage agent
+
+[`examples/ticket_triage`](examples/ticket_triage) has a small agent that routes support tickets to a queue and sets a priority, plus four test cases. The agent is rule based so it runs offline. A model-backed agent plugs in the same way: one function that takes a dict and returns a dict.
+
+```bash
+cd examples/ticket_triage
+rigr test --agent triage_agent.run --format markdown
+```
+
+## Sample output
+
+This is real output from the command above. One case fails on purpose: the ticket mentions both a crash and a refund, and the agent sends it to billing. Rigr shows which field broke and exits with code 1, so CI would block the change.
+
+````text
+Running 4 test cases...
+# Rigr Eval Report
+
+**Run:** `6c30c951aba6` | **Date:** 2026-12-04T18:04:27
+
+| Metric | Value |
+|---|---|
+| Cases | 3/4 |
+| Fields | 7/8 (87.5%) |
+| Duration | 0ms |
+
+## Per-Field Accuracy
+| Field | Correct | Total | % | Changed |
+|---|---|---|---|---|
+| priority | 4 | 4 | 100% | - |
+| queue | 3 | 4 | 75% | - |
+
+## Case Details
+- ✅ **double_charge** (0ms)
+- ✅ **site_down** (0ms)
+- ✅ **password_reset** (0ms)
+- ❌ **refund_after_crash** (0ms)
+  - `queue`: expected `engineering`, got `billing`
+````
+
 ## Quickstart
 
 ```bash
