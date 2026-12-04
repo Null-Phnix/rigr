@@ -1,6 +1,6 @@
 [project]
 name = "rigr"
-version = "0.1.0"
+version = "0.1.1"
 description = "Agent evaluation framework. Define expectations. Catch regressions. Prove your agent isn't getting worse."
 license = "MIT"
 readme = "README.md"

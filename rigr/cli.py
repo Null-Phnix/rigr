@@ -20,7 +20,7 @@ def main():
 def init(test_dir: str):
     """Create rigr.yaml config and test_cases/ directory."""
     config = {
-        "version": "0.1.0",
+        "version": "0.1.1",
         "agent": {
             "import_path": "my_agent.run",
             "description": "Your agent function. Must accept dict input, return dict output.",
